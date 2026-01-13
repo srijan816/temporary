@@ -1,0 +1,1764 @@
+[
+  {
+    "header": "LESSON DETAILS :    02IPDEC2503    G5/6    JAN.08.2026 18:00    P - SEC",
+    "students": [
+      {
+        "name": "CY Lee (Athena)",
+        "attendance": "pending"
+      }
+    ],
+    "week": 0
+  },
+  {
+    "header": "LESSON DETAILS :    02IPBXP2502    G3/4    DEC.30.2025 10:00    P - SEC",
+    "students": [
+      {
+        "name": "Mavis Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ryan Song",
+        "attendance": "attended"
+      },
+      {
+        "name": "Sharon Wong",
+        "attendance": "attended"
+      }
+    ],
+    "week": -1
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDXS2502    G7/9    DEC.30.2025 11:30    P",
+    "students": [
+      {
+        "name": "Michelle Lam",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Adam Cheung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Marcus Wong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Alyssa An Ting Leong",
+        "attendance": "attended"
+      }
+    ],
+    "week": -1
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2501    G5/6    DEC.30.2025 16:30    E - SEC",
+    "students": [
+      {
+        "name": "Claire Tsz Ching Chen",
+        "attendance": "attended"
+      },
+      {
+        "name": "Hazel Xiaoyun Lu",
+        "attendance": "attended"
+      },
+      {
+        "name": "Michelle Fan",
+        "attendance": "attended"
+      },
+      {
+        "name": "Keira Jinglin Fung",
+        "attendance": "no-show"
+      }
+    ],
+    "week": -1
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDDC2501    G5/6    DEC.30.2025 18:00    E - SEC",
+    "students": [
+      {
+        "name": "Ashley Shun Yin Chi",
+        "attendance": "attended"
+      },
+      {
+        "name": "Cheryl Cheng",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Juahn Kim",
+        "attendance": "attended"
+      },
+      {
+        "name": "Kristopher Chun Hin Wong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Davey Ho Ting Chung",
+        "attendance": "attended"
+      }
+    ],
+    "week": -1
+  },
+  {
+    "header": "LESSON DETAILS :    02IPBXP2502    G3/4    DEC.31.2025 10:00    P - SEC",
+    "students": [
+      {
+        "name": "Mavis Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ryan Song",
+        "attendance": "attended"
+      },
+      {
+        "name": "Sharon Wong",
+        "attendance": "attended"
+      }
+    ],
+    "week": -1
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2501    G7/9    DEC.31.2025 14:30    E",
+    "students": [
+      {
+        "name": "Selina Ke",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Anson Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Andy Zhou",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Nancy Lin",
+        "attendance": "pending"
+      },
+      {
+        "name": "Peter Xu",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Jerry Chen",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Lennis Cheng",
+        "attendance": "attended"
+      }
+    ],
+    "week": -1
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2504    G5/6    JAN.02.2026 18:00    P - SEC",
+    "students": [
+      {
+        "name": "Luke Cai",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Megan Wong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Zachary Zhang",
+        "attendance": "pending"
+      },
+      {
+        "name": "Jaime Hui",
+        "attendance": "attended"
+      },
+      {
+        "name": "Rosabel Ng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Akira Lilia Murata Kail",
+        "attendance": "pending"
+      }
+    ],
+    "week": -1
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2504    G7/9    JAN.03.2026 9:30    P",
+    "students": [
+      {
+        "name": "Alexia Lam",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Astrea Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Kingston Yu Ho Tang",
+        "attendance": "cancelled-student"
+      }
+    ],
+    "week": -1
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2505    G5/6    JAN.03.2026 11:00    P - SEC",
+    "students": [
+      {
+        "name": "Stephanie Tin Yan Clark",
+        "attendance": "attended"
+      },
+      {
+        "name": "Emma Yung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Alfred Ching Hang Wong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Isabella Chung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Abigail Woo",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ella Lam",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Louis Rabiller",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Charlotte Rabiller",
+        "attendance": "cancelled-student"
+      }
+    ],
+    "week": -1
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDDC2503    G5/6    JAN.03.2026 13:30    P - SEC",
+    "students": [
+      {
+        "name": "Kaye Lai",
+        "attendance": "attended"
+      },
+      {
+        "name": "Marcus Si Zhi Lee",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Lucas Liu",
+        "attendance": "attended"
+      },
+      {
+        "name": "Kyle Shah",
+        "attendance": "attended"
+      },
+      {
+        "name": "Davey Ho Ting Chung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Zoe Chiu",
+        "attendance": "attended"
+      }
+    ],
+    "week": -1
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2506    G7/9    JAN.03.2026 15:00    P",
+    "students": [
+      {
+        "name": "Henry Cheng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Emmitt Li",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Cyrus Tang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Lucas Lo",
+        "attendance": "attended"
+      },
+      {
+        "name": "Elvis Koon",
+        "attendance": "attended"
+      },
+      {
+        "name": "Thomas Hong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Lennis Cheng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Howie Lam",
+        "attendance": "attended"
+      }
+    ],
+    "week": -1
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2507    G7/9    JAN.03.2026 16:45    P",
+    "students": [
+      {
+        "name": "Aidan Yeo",
+        "attendance": "pending"
+      },
+      {
+        "name": "Declan Yeo",
+        "attendance": "pending"
+      },
+      {
+        "name": "Wing Yan Pang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Albert Zhang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Annabel Chang",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Rhys Po",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Nicolas Hui",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ada Li",
+        "attendance": "cancelled-student"
+      }
+    ],
+    "week": -1
+  },
+  {
+    "header": "LESSON DETAILS :    02IPBXP2502    G3/4    DEC.23.2025 10:00    P - SEC",
+    "students": [
+      {
+        "name": "Mavis Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ryan Song",
+        "attendance": "attended"
+      },
+      {
+        "name": "Sharon Wong",
+        "attendance": "cancelled-student"
+      }
+    ],
+    "week": -2
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDXS2502    G7/9    DEC.23.2025 11:30    P",
+    "students": [
+      {
+        "name": "Michelle Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Adam Cheung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Marcus Wong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Alyssa An Ting Leong",
+        "attendance": "attended"
+      }
+    ],
+    "week": -2
+  },
+  {
+    "header": "LESSON DETAILS :    02IDBCP2501    G3/4    DEC.23.2025 15:00    PENDING",
+    "students": [
+      {
+        "name": "Sharon Wong",
+        "attendance": "attended"
+      }
+    ],
+    "week": -2
+  },
+  {
+    "header": "LESSON DETAILS :    02OPDEC2501    G5/6    DEC.23.2025 16:30    ONLINE",
+    "students": [
+      {
+        "name": "Jensen Wan",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "William Zihua Sun",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Lillian Fong",
+        "attendance": "no-show"
+      },
+      {
+        "name": "Thomas Huang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Alison Youchen Xu",
+        "attendance": "attended"
+      },
+      {
+        "name": "Chloe Youxin Xu",
+        "attendance": "attended"
+      },
+      {
+        "name": "Harriet Shannon",
+        "attendance": "attended"
+      }
+    ],
+    "week": -2
+  },
+  {
+    "header": "LESSON DETAILS :    02IPBXP2502    G3/4    DEC.24.2025 10:00    P - SEC",
+    "students": [
+      {
+        "name": "Mavis Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ryan Song",
+        "attendance": "attended"
+      },
+      {
+        "name": "Sharon Wong",
+        "attendance": "attended"
+      }
+    ],
+    "week": -2
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDXS2502    G7/9    DEC.24.2025 11:30    P",
+    "students": [
+      {
+        "name": "Michelle Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Adam Cheung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Marcus Wong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Alyssa An Ting Leong",
+        "attendance": "attended"
+      }
+    ],
+    "week": -2
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2504    G7/9    DEC.27.2025 9:30    P",
+    "students": [
+      {
+        "name": "Astrea Lam",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Aiden Lau",
+        "attendance": "attended"
+      },
+      {
+        "name": "Aiden Cheng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Kingston Yu Ho Tang",
+        "attendance": "cancelled-student"
+      }
+    ],
+    "week": -2
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2505    G5/6    DEC.27.2025 11:00    P - SEC",
+    "students": [
+      {
+        "name": "Emma Yung",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Alfred Ching Hang Wong",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Isabella Chung",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Abigail Woo",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ella Lam",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Louis Rabiller",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Charlotte Rabiller",
+        "attendance": "cancelled-student"
+      }
+    ],
+    "week": -2
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDDC2503    G5/6    DEC.27.2025 13:30    P - SEC",
+    "students": [
+      {
+        "name": "Kaye Lai",
+        "attendance": "attended"
+      },
+      {
+        "name": "Marcus Si Zhi Lee",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Kyle Shah",
+        "attendance": "attended"
+      },
+      {
+        "name": "Davey Ho Ting Chung",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Zoe Chiu",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Cheryl Cheng",
+        "attendance": "attended"
+      }
+    ],
+    "week": -2
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2506    G7/9    DEC.27.2025 15:00    P",
+    "students": [
+      {
+        "name": "Henry Cheng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Cyrus Tang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Elvis Koon",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Thomas Hong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Lennis Cheng",
+        "attendance": "cancelled-student"
+      }
+    ],
+    "week": -2
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2507    G7/9    DEC.27.2025 16:45    P",
+    "students": [
+      {
+        "name": "Aidan Yeo",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Declan Yeo",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Wing Yan Pang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Andrew Liu",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Rhys Po",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Nicolas Hui",
+        "attendance": "no-show"
+      },
+      {
+        "name": "Ada Li",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Elise Li",
+        "attendance": "attended"
+      }
+    ],
+    "week": -2
+  },
+  {
+    "header": "LESSON DETAILS :    02IPCXP2501    G5/6    DEC.16.2025 11:30    P - SEC",
+    "students": [
+      {
+        "name": "Jamie Chao",
+        "attendance": "attended"
+      },
+      {
+        "name": "Alyssa Wong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Jay Chung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Gabriella Schmierer",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ethan Kwan",
+        "attendance": "attended"
+      }
+    ],
+    "week": -3
+  },
+  {
+    "header": "LESSON DETAILS :    02IPCXP2501    G5/6    DEC.17.2025 11:30    P - SEC",
+    "students": [
+      {
+        "name": "Jamie Chao",
+        "attendance": "attended"
+      },
+      {
+        "name": "Alyssa Wong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Jay Chung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Gabriella Schmierer",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ethan Kwan",
+        "attendance": "attended"
+      }
+    ],
+    "week": -3
+  },
+  {
+    "header": "LESSON DETAILS :    02IPCXP2501    G5/6    DEC.18.2025 11:30    P - SEC",
+    "students": [
+      {
+        "name": "Jamie Chao",
+        "attendance": "attended"
+      },
+      {
+        "name": "Alyssa Wong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Jay Chung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Gabriella Schmierer",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ethan Kwan",
+        "attendance": "attended"
+      }
+    ],
+    "week": -3
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDDB2502    G3/4    DEC.18.2025 16:30    P - SEC",
+    "students": [
+      {
+        "name": "Sophie Wai Ching Tse",
+        "attendance": "attended"
+      },
+      {
+        "name": "Selena Jang",
+        "attendance": "no-show"
+      },
+      {
+        "name": "Natalie Chan",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Grace Li",
+        "attendance": "attended"
+      },
+      {
+        "name": "Abigail Maven Ming Yan Tse",
+        "attendance": "attended"
+      },
+      {
+        "name": "Amanda Ye",
+        "attendance": "attended"
+      }
+    ],
+    "week": -3
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2503    G5/6    DEC.18.2025 18:00    P - SEC",
+    "students": [
+      {
+        "name": "CY Lee (Athena)",
+        "attendance": "cancelled-student"
+      }
+    ],
+    "week": -3
+  },
+  {
+    "header": "LESSON DETAILS :    02IPCXP2501    G5/6    DEC.19.2025 11:30    P - SEC",
+    "students": [
+      {
+        "name": "Jamie Chao",
+        "attendance": "attended"
+      },
+      {
+        "name": "Alyssa Wong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Jay Chung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Gabriella Schmierer",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ethan Kwan",
+        "attendance": "attended"
+      }
+    ],
+    "week": -3
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2504    G5/6    DEC.19.2025 18:00    P - SEC",
+    "students": [
+      {
+        "name": "Megan Wong",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Zachary Zhang",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Jaime Hui",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Rosabel Ng",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Akira Lilia Murata Kail",
+        "attendance": "attended"
+      },
+      {
+        "name": "Jayden Lok Hei Chen",
+        "attendance": "attended"
+      }
+    ],
+    "week": -3
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2504    G7/9    DEC.20.2025 9:30    P",
+    "students": [
+      {
+        "name": "Astrea Lam",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Aiden Lau",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Aiden Cheng",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Kingston Yu Ho Tang",
+        "attendance": "pending"
+      },
+      {
+        "name": "Amelia Lau",
+        "attendance": "pending"
+      }
+    ],
+    "week": -3
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2505    G5/6    DEC.20.2025 11:00    P - SEC",
+    "students": [
+      {
+        "name": "Emma Yung",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Alfred Ching Hang Wong",
+        "attendance": "pending"
+      },
+      {
+        "name": "Isabella Chung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Abigail Woo",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Ella Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Louis Rabiller",
+        "attendance": "attended"
+      },
+      {
+        "name": "Charlotte Rabiller",
+        "attendance": "attended"
+      },
+      {
+        "name": "Gabriella Schmierer",
+        "attendance": "attended"
+      }
+    ],
+    "week": -3
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDDC2503    G5/6    DEC.20.2025 13:30    P - SEC",
+    "students": [
+      {
+        "name": "Kaye Lai",
+        "attendance": "attended"
+      },
+      {
+        "name": "Marcus Si Zhi Lee",
+        "attendance": "attended"
+      },
+      {
+        "name": "Kyle Shah",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Davey Ho Ting Chung",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Zoe Chiu",
+        "attendance": "attended"
+      },
+      {
+        "name": "Cheryl Cheng",
+        "attendance": "attended"
+      }
+    ],
+    "week": -3
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2506    G7/9    DEC.20.2025 15:00    P",
+    "students": [
+      {
+        "name": "Henry Cheng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Cyrus Tang",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Elvis Koon",
+        "attendance": "attended"
+      },
+      {
+        "name": "Thomas Hong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Lennis Cheng",
+        "attendance": "cancelled-student"
+      }
+    ],
+    "week": -3
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2507    G7/9    DEC.20.2025 16:45    P",
+    "students": [
+      {
+        "name": "Aidan Yeo",
+        "attendance": "attended"
+      },
+      {
+        "name": "Declan Yeo",
+        "attendance": "attended"
+      },
+      {
+        "name": "Wing Yan Pang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Andrew Liu",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Rhys Po",
+        "attendance": "attended"
+      },
+      {
+        "name": "Nicolas Hui",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ada Li",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Albert Zhang",
+        "attendance": "attended"
+      }
+    ],
+    "week": -3
+  },
+  {
+    "header": "LESSON DETAILS :    02IDMCP2501    G5/6    DEC.10.2025 18:00    PENDING",
+    "students": [
+      {
+        "name": "Anderson Chung Man Chan",
+        "attendance": "attended"
+      },
+      {
+        "name": "Juahn Kim",
+        "attendance": "attended"
+      }
+    ],
+    "week": -4
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDDB2502    G3/4    DEC.11.2025 16:30    P - SEC",
+    "students": [
+      {
+        "name": "Sophie Wai Ching Tse",
+        "attendance": "attended"
+      },
+      {
+        "name": "Selena Jang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Natalie Chan",
+        "attendance": "attended"
+      },
+      {
+        "name": "Grace Li",
+        "attendance": "attended"
+      },
+      {
+        "name": "Abigail Maven Ming Yan Tse",
+        "attendance": "attended"
+      },
+      {
+        "name": "Amanda Ye",
+        "attendance": "attended"
+      }
+    ],
+    "week": -4
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2503    G5/6    DEC.11.2025 18:00    P - SEC",
+    "students": [
+      {
+        "name": "CY Lee (Athena)",
+        "attendance": "attended"
+      }
+    ],
+    "week": -4
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDDC2502    G5/6    DEC.12.2025 16:30    P - SEC",
+    "students": [
+      {
+        "name": "Carina Chen",
+        "attendance": "attended"
+      },
+      {
+        "name": "James Jin",
+        "attendance": "attended"
+      },
+      {
+        "name": "Monica Chen",
+        "attendance": "attended"
+      },
+      {
+        "name": "Charlotte Xia",
+        "attendance": "attended"
+      },
+      {
+        "name": "Sonia Sze Ying Chen",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ashley Shun Yin Chi",
+        "attendance": "attended"
+      }
+    ],
+    "week": -4
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2504    G5/6    DEC.12.2025 18:00    P - SEC",
+    "students": [
+      {
+        "name": "Megan Wong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Zachary Zhang",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Jaime Hui",
+        "attendance": "attended"
+      },
+      {
+        "name": "Rosabel Ng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Akira Lilia Murata Kail",
+        "attendance": "attended"
+      }
+    ],
+    "week": -4
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2504    G7/9    DEC.13.2025 9:30    P",
+    "students": [
+      {
+        "name": "Astrea Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Aiden Lau",
+        "attendance": "attended"
+      },
+      {
+        "name": "Aiden Cheng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Kingston Yu Ho Tang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Annette Yuet Yann Chan",
+        "attendance": "attended"
+      },
+      {
+        "name": "Alexia Lam",
+        "attendance": "attended"
+      }
+    ],
+    "week": -4
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2505    G5/6    DEC.13.2025 11:00    P - SEC",
+    "students": [
+      {
+        "name": "Emma Yung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Alfred Ching Hang Wong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Isabella Chung",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Abigail Woo",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ella Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Louis Rabiller",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Charlotte Rabiller",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Gabriella Schmierer",
+        "attendance": "attended"
+      }
+    ],
+    "week": -4
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDDC2503    G5/6    DEC.13.2025 13:30    P - SEC",
+    "students": [
+      {
+        "name": "Kaye Lai",
+        "attendance": "attended"
+      },
+      {
+        "name": "Marcus Si Zhi Lee",
+        "attendance": "attended"
+      },
+      {
+        "name": "Kyle Shah",
+        "attendance": "attended"
+      },
+      {
+        "name": "Davey Ho Ting Chung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Zoe Chiu",
+        "attendance": "attended"
+      },
+      {
+        "name": "Lucas Liu",
+        "attendance": "attended"
+      }
+    ],
+    "week": -4
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2506    G7/9    DEC.13.2025 15:00    P",
+    "students": [
+      {
+        "name": "Henry Cheng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Cyrus Tang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Elvis Koon",
+        "attendance": "attended"
+      },
+      {
+        "name": "Thomas Hong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Lennis Cheng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Emmitt Li",
+        "attendance": "attended"
+      }
+    ],
+    "week": -4
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2507    G7/9    DEC.13.2025 16:45    P",
+    "students": [
+      {
+        "name": "Aidan Yeo",
+        "attendance": "attended"
+      },
+      {
+        "name": "Declan Yeo",
+        "attendance": "attended"
+      },
+      {
+        "name": "Wing Yan Pang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Andrew Liu",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Annabel Chang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Rhys Po",
+        "attendance": "attended"
+      },
+      {
+        "name": "Nicolas Hui",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ada Li",
+        "attendance": "attended"
+      },
+      {
+        "name": "Albert Zhang",
+        "attendance": "attended"
+      }
+    ],
+    "week": -4
+  },
+  {
+    "header": "LESSON DETAILS :    02OPDEC2501    G5/6    DEC.02.2025 16:30    ONLINE",
+    "students": [
+      {
+        "name": "Jensen Wan",
+        "attendance": "attended"
+      },
+      {
+        "name": "William Zihua Sun",
+        "attendance": "attended"
+      },
+      {
+        "name": "Lillian Fong",
+        "attendance": "attended"
+      }
+    ],
+    "week": -5
+  },
+  {
+    "header": "LESSON DETAILS :    02IDBCP2501    G3/4    DEC.03.2025 18:00    PENDING",
+    "students": [
+      {
+        "name": "Sophie Wai Ching Tse",
+        "attendance": "attended"
+      },
+      {
+        "name": "Aaron Chung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Grace Li",
+        "attendance": "attended"
+      },
+      {
+        "name": "Jaden Jiaqi Wu",
+        "attendance": "attended"
+      },
+      {
+        "name": "Abigail Maven Ming Yan Tse",
+        "attendance": "attended"
+      },
+      {
+        "name": "Angela Tan",
+        "attendance": "attended"
+      }
+    ],
+    "week": -5
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDDB2502    G3/4    DEC.04.2025 16:30    P - SEC",
+    "students": [
+      {
+        "name": "Sophie Wai Ching Tse",
+        "attendance": "attended"
+      },
+      {
+        "name": "Selena Jang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Natalie Chan",
+        "attendance": "attended"
+      },
+      {
+        "name": "Grace Li",
+        "attendance": "attended"
+      },
+      {
+        "name": "Abigail Maven Ming Yan Tse",
+        "attendance": "attended"
+      },
+      {
+        "name": "Amanda Ye",
+        "attendance": "attended"
+      }
+    ],
+    "week": -5
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2503    G5/6    DEC.04.2025 18:00    P - SEC",
+    "students": [
+      {
+        "name": "CY Lee (Athena)",
+        "attendance": "attended"
+      }
+    ],
+    "week": -5
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDDC2502    G5/6    DEC.05.2025 16:30    P - SEC",
+    "students": [
+      {
+        "name": "Carina Chen",
+        "attendance": "attended"
+      },
+      {
+        "name": "James Jin",
+        "attendance": "attended"
+      },
+      {
+        "name": "Monica Chen",
+        "attendance": "attended"
+      },
+      {
+        "name": "Charlotte Xia",
+        "attendance": "attended"
+      },
+      {
+        "name": "Sonia Sze Ying Chen",
+        "attendance": "attended"
+      }
+    ],
+    "week": -5
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2504    G5/6    DEC.05.2025 18:00    P - SEC",
+    "students": [
+      {
+        "name": "Megan Wong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Zachary Zhang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Jaime Hui",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Rosabel Ng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Akira Lilia Murata Kail",
+        "attendance": "attended"
+      }
+    ],
+    "week": -5
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2504    G7/9    DEC.06.2025 9:30    P",
+    "students": [
+      {
+        "name": "Alexia Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Astrea Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Aiden Lau",
+        "attendance": "attended"
+      },
+      {
+        "name": "Aiden Cheng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Kingston Yu Ho Tang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Annette Yuet Yann Chan",
+        "attendance": "attended"
+      }
+    ],
+    "week": -5
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2505    G5/6    DEC.06.2025 11:00    P - SEC",
+    "students": [
+      {
+        "name": "Emma Yung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Alfred Ching Hang Wong",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Isabella Chung",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Abigail Woo",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ella Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Louis Rabiller",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Charlotte Rabiller",
+        "attendance": "cancelled-student"
+      }
+    ],
+    "week": -5
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDDC2503    G5/6    DEC.06.2025 13:30    P - SEC",
+    "students": [
+      {
+        "name": "Kaye Lai",
+        "attendance": "attended"
+      },
+      {
+        "name": "Marcus Si Zhi Lee",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Kyle Shah",
+        "attendance": "attended"
+      },
+      {
+        "name": "Davey Ho Ting Chung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Zoe Chiu",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Lucas Liu",
+        "attendance": "attended"
+      }
+    ],
+    "week": -5
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2506    G7/9    DEC.06.2025 15:00    P",
+    "students": [
+      {
+        "name": "Henry Cheng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Cyrus Tang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Elvis Koon",
+        "attendance": "attended"
+      },
+      {
+        "name": "Thomas Hong",
+        "attendance": "attended"
+      },
+      {
+        "name": "Lennis Cheng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Margaret Wai Wan Mui",
+        "attendance": "attended"
+      },
+      {
+        "name": "Albert Zhang",
+        "attendance": "attended"
+      }
+    ],
+    "week": -5
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2507    G7/9    DEC.06.2025 16:45    P",
+    "students": [
+      {
+        "name": "Aidan Yeo",
+        "attendance": "attended"
+      },
+      {
+        "name": "Declan Yeo",
+        "attendance": "attended"
+      },
+      {
+        "name": "Wing Yan Pang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Andrew Liu",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Annabel Chang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Rhys Po",
+        "attendance": "attended"
+      },
+      {
+        "name": "Nicolas Hui",
+        "attendance": "attended"
+      },
+      {
+        "name": "Ada Li",
+        "attendance": "attended"
+      },
+      {
+        "name": "Marcel Tsim",
+        "attendance": "attended"
+      }
+    ],
+    "week": -5
+  },
+  {
+    "header": "LESSON DETAILS :    02IDMCP2501    G5/6    NOV.26.2025 18:00    PENDING",
+    "students": [
+      {
+        "name": "Kevin Chan",
+        "attendance": "attended"
+      },
+      {
+        "name": "Luke Cai",
+        "attendance": "attended"
+      },
+      {
+        "name": "Anderson Chung Man Chan",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Akira Lilia Murata Kail",
+        "attendance": "attended"
+      },
+      {
+        "name": "Amber Kwon",
+        "attendance": "attended"
+      },
+      {
+        "name": "Cheryl Cheng",
+        "attendance": "attended"
+      }
+    ],
+    "week": -6
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDDB2502    G3/4    NOV.27.2025 16:30    P - SEC",
+    "students": [
+      {
+        "name": "Sophie Wai Ching Tse",
+        "attendance": "attended"
+      },
+      {
+        "name": "Selena Jang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Amanda Ye",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Olivia Kwan",
+        "attendance": "attended"
+      },
+      {
+        "name": "Grace Li",
+        "attendance": "attended"
+      },
+      {
+        "name": "Abigail Maven Ming Yan Tse",
+        "attendance": "attended"
+      }
+    ],
+    "week": -6
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2503    G5/6    NOV.27.2025 18:00    P - SEC",
+    "students": [
+      {
+        "name": "CY Lee (Athena)",
+        "attendance": "attended"
+      }
+    ],
+    "week": -6
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDDC2502    G5/6    NOV.28.2025 16:30    P - SEC",
+    "students": [
+      {
+        "name": "Carina Chen",
+        "attendance": "attended"
+      },
+      {
+        "name": "James Jin",
+        "attendance": "attended"
+      },
+      {
+        "name": "Monica Chen",
+        "attendance": "attended"
+      },
+      {
+        "name": "Charlotte Xia",
+        "attendance": "attended"
+      }
+    ],
+    "week": -6
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2504    G5/6    NOV.28.2025 18:00    P - SEC",
+    "students": [
+      {
+        "name": "Luke Cai",
+        "attendance": "attended"
+      },
+      {
+        "name": "Zachary Zhang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Jaime Hui",
+        "attendance": "attended"
+      },
+      {
+        "name": "Rosabel Ng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Akira Lilia Murata Kail",
+        "attendance": "attended"
+      },
+      {
+        "name": "Abigail Woo",
+        "attendance": "attended"
+      }
+    ],
+    "week": -6
+  },
+  {
+    "header": "LESSON DETAILS :    01IPDED2504    G7/9    NOV.29.2025 9:30    P",
+    "students": [
+      {
+        "name": "Annette Yuet Yann Chan",
+        "attendance": "attended"
+      },
+      {
+        "name": "Victoria Ng",
+        "attendance": "cancelled-capstone"
+      },
+      {
+        "name": "Inez Tang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Astrea Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Aiden Lau",
+        "attendance": "attended"
+      },
+      {
+        "name": "Aiden Cheng",
+        "attendance": "attended"
+      },
+      {
+        "name": "Kingston Yu Ho Tang",
+        "attendance": "attended"
+      },
+      {
+        "name": "Alexia Lam",
+        "attendance": "attended"
+      }
+    ],
+    "week": -6
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDEC2505    G5/6    NOV.29.2025 11:00    P - SEC",
+    "students": [
+      {
+        "name": "Emma Yung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Alfred Ching Hang Wong",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Isabella Chung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Abigail Woo",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Ella Lam",
+        "attendance": "attended"
+      },
+      {
+        "name": "Louis Rabiller",
+        "attendance": "attended"
+      },
+      {
+        "name": "Charlotte Rabiller",
+        "attendance": "attended"
+      }
+    ],
+    "week": -6
+  },
+  {
+    "header": "LESSON DETAILS :    02IPDDC2503    G5/6    NOV.29.2025 13:30    P - SEC",
+    "students": [
+      {
+        "name": "Kaye Lai",
+        "attendance": "attended"
+      },
+      {
+        "name": "Marcus Si Zhi Lee",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Lucas Liu",
+        "attendance": "attended"
+      },
+      {
+        "name": "Kyle Shah",
+        "attendance": "cancelled-student"
+      },
+      {
+        "name": "Davey Ho Ting Chung",
+        "attendance": "attended"
+      },
+      {
+        "name": "Zoe Chiu",
+        "attendance": "cancelled-student"
+      }
+    ],
+    "week": -6
+  }
+]

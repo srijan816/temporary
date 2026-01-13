@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Dashboard</title>
+    <style>
+        :root {
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --accent: #2563eb;
+            --border: #e5e7eb;
+            --hover: #f9fafb;
+        }
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        
+        /* Unit Section renamed to Course Card */
+        .unit-section {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+        .unit-header {
+            background: #f8fafc;
+            padding: 12px 16px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .unit-header:hover { background: #f1f5f9; }
+        .unit-section.collapsed .unit-content { display: none; }
+        
+        /* Class Rows */
+        .class-row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0;
+            gap: 16px;
+        }
+        
+        .class-meta {
+            min-width: 140px;
+            font-size: 0.9em;
+            display: flex;
+            flex-direction: column;
+        }
+        .class-students {
+            flex: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        
+        /* Student Pills */
+        .student-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 0.85em;
+            border: 1px solid transparent;
+            font-weight: 500;
+        }
+        .status-attended { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+        .status-pending { background: #fef9c3; color: #854d0e; border-color: #fde047; }
+        .status-cancelled { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+        .status-na { background: #f3f4f6; color: #6b7280; border-color: #e5e7eb; }
+        
+        /* Controls */
+        header { margin-bottom: 24px; }
+        .controls {
+            display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; align-items: center;
+            background: white; padding: 12px; border-radius: 8px; border: 1px solid var(--border);
+        }
+        input, select { padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 6px; }
+        .filter-group label { margin-left: 10px; font-size: 0.9em; cursor: pointer; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Capstone Attendance: Last 5 Weeks</h1>
+        <div class="controls">
+            <input type="text" id="searchInput" placeholder="Search class or student..." onkeyup="render()">
+            <button id="expandBtn" onclick="toggleAll()" style="cursor:pointer; font-weight:600; color:var(--accent); border:1px solid var(--accent); background:white;">Expand All</button>
+            <div class="filter-group">
+                <label style="margin-right:12px; font-weight:600; color:var(--text-secondary)">Filters:</label>
+                <label><input type="checkbox" checked onchange="toggleFilter('primary')"> Primary (G3-6)</label>
+                <label><input type="checkbox" checked onchange="toggleFilter('secondary')"> Secondary (G7+)</label>
+                <label><input type="checkbox" checked onchange="toggleFilter('intensive')"> Intensive</label>
+                <span style="border-left:1px solid #ccc; margin:0 8px; height:16px; display:inline-block"></span>
+                <label><input type="checkbox" checked onchange="toggleFilter('attended')"> Attended</label>
+                <label><input type="checkbox" checked onchange="toggleFilter('pending')"> Pending</label>
+                <label><input type="checkbox" checked onchange="toggleFilter('cancelled')"> Cancelled</label>
+            </div>
+        </div>
+    </header>
+
+    <div id="grid" class="lessons-grid">
+        <!-- Content Injected via JS -->
+    </div>
+</div>
+
+<script>
+    // DATA INJECTED BY BUILD SCRIPT
+    const lessons = [{"header":"LESSON DETAILS :    02IPDEC2503    G5/6    JAN.08.2026 18:00    P - SEC","students":[{"name":"CY Lee (Athena)","attendance":"pending"}],"week":0,"parsedCode":"02IPDEC2503","parsedLevel":"G5/6","parsedDatetime":"JAN.08.2026 18:00","timestamp":1767866400000,"dayOfWeek":"Thursday","formattedTime":"6:00 PM","category":"Primary","isIntensive":false,"unit":"5.2","stats":{"total":1,"attended":0,"pending":1,"cancelled":0}},{"header":"LESSON DETAILS :    02IPBXP2502    G3/4    DEC.30.2025 10:00    P - SEC","students":[{"name":"Mavis Lam","attendance":"attended"},{"name":"Ryan Song","attendance":"attended"},{"name":"Sharon Wong","attendance":"attended"}],"week":-1,"parsedCode":"02IPBXP2502","parsedLevel":"G3/4","parsedDatetime":"DEC.30.2025 10:00","timestamp":1767060000000,"dayOfWeek":"Tuesday","formattedTime":"10:00 AM","category":"Primary","isIntensive":true,"unit":"5.1","stats":{"total":3,"attended":3,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    01IPDXS2502    G7/9    DEC.30.2025 11:30    P","students":[{"name":"Michelle Lam","attendance":"cancelled-student"},{"name":"Adam Cheung","attendance":"attended"},{"name":"Marcus Wong","attendance":"attended"},{"name":"Alyssa An Ting Leong","attendance":"attended"}],"week":-1,"parsedCode":"01IPDXS2502","parsedLevel":"G7/9","parsedDatetime":"DEC.30.2025 11:30","timestamp":1767065400000,"dayOfWeek":"Tuesday","formattedTime":"11:30 AM","category":"Secondary","isIntensive":true,"unit":"5.1","stats":{"total":4,"attended":3,"pending":0,"cancelled":1}},{"header":"LESSON DETAILS :    02IPDEC2501    G5/6    DEC.30.2025 16:30    E - SEC","students":[{"name":"Claire Tsz Ching Chen","attendance":"attended"},{"name":"Hazel Xiaoyun Lu","attendance":"attended"},{"name":"Michelle Fan","attendance":"attended"},{"name":"Keira Jinglin Fung","attendance":"no-show"}],"week":-1,"parsedCode":"02IPDEC2501","parsedLevel":"G5/6","parsedDatetime":"DEC.30.2025 16:30","timestamp":1767083400000,"dayOfWeek":"Tuesday","formattedTime":"4:30 PM","category":"Primary","isIntensive":false,"unit":"5.1","stats":{"total":4,"attended":3,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPDDC2501    G5/6    DEC.30.2025 18:00    E - SEC","students":[{"name":"Ashley Shun Yin Chi","attendance":"attended"},{"name":"Cheryl Cheng","attendance":"cancelled-student"},{"name":"Juahn Kim","attendance":"attended"},{"name":"Kristopher Chun Hin Wong","attendance":"attended"},{"name":"Davey Ho Ting Chung","attendance":"attended"}],"week":-1,"parsedCode":"02IPDDC2501","parsedLevel":"G5/6","parsedDatetime":"DEC.30.2025 18:00","timestamp":1767088800000,"dayOfWeek":"Tuesday","formattedTime":"6:00 PM","category":"Primary","isIntensive":false,"unit":"5.1","stats":{"total":5,"attended":4,"pending":0,"cancelled":1}},{"header":"LESSON DETAILS :    02IPBXP2502    G3/4    DEC.31.2025 10:00    P - SEC","students":[{"name":"Mavis Lam","attendance":"attended"},{"name":"Ryan Song","attendance":"attended"},{"name":"Sharon Wong","attendance":"attended"}],"week":-1,"parsedCode":"02IPBXP2502","parsedLevel":"G3/4","parsedDatetime":"DEC.31.2025 10:00","timestamp":1767146400000,"dayOfWeek":"Wednesday","formattedTime":"10:00 AM","category":"Primary","isIntensive":true,"unit":"5.1","stats":{"total":3,"attended":3,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    01IPDED2501    G7/9    DEC.31.2025 14:30    E","students":[{"name":"Selina Ke","attendance":"cancelled-student"},{"name":"Anson Lam","attendance":"attended"},{"name":"Andy Zhou","attendance":"cancelled-student"},{"name":"Nancy Lin","attendance":"pending"},{"name":"Peter Xu","attendance":"cancelled-student"},{"name":"Jerry Chen","attendance":"cancelled-student"},{"name":"Lennis Cheng","attendance":"attended"}],"week":-1,"parsedCode":"01IPDED2501","parsedLevel":"G7/9","parsedDatetime":"DEC.31.2025 14:30","timestamp":1767162600000,"dayOfWeek":"Wednesday","formattedTime":"2:30 PM","category":"Secondary","isIntensive":false,"unit":"5.1","stats":{"total":7,"attended":2,"pending":1,"cancelled":4}},{"header":"LESSON DETAILS :    02IPDEC2504    G5/6    JAN.02.2026 18:00    P - SEC","students":[{"name":"Luke Cai","attendance":"cancelled-student"},{"name":"Megan Wong","attendance":"attended"},{"name":"Zachary Zhang","attendance":"pending"},{"name":"Jaime Hui","attendance":"attended"},{"name":"Rosabel Ng","attendance":"attended"},{"name":"Akira Lilia Murata Kail","attendance":"pending"}],"week":-1,"parsedCode":"02IPDEC2504","parsedLevel":"G5/6","parsedDatetime":"JAN.02.2026 18:00","timestamp":1767348000000,"dayOfWeek":"Friday","formattedTime":"6:00 PM","category":"Primary","isIntensive":false,"unit":"5.1","stats":{"total":6,"attended":3,"pending":2,"cancelled":1}},{"header":"LESSON DETAILS :    01IPDED2504    G7/9    JAN.03.2026 9:30    P","students":[{"name":"Alexia Lam","attendance":"cancelled-student"},{"name":"Astrea Lam","attendance":"attended"},{"name":"Kingston Yu Ho Tang","attendance":"cancelled-student"}],"week":-1,"parsedCode":"01IPDED2504","parsedLevel":"G7/9","parsedDatetime":"JAN.03.2026 9:30","timestamp":1767403800000,"dayOfWeek":"Saturday","formattedTime":"9:30 AM","category":"Secondary","isIntensive":false,"unit":"5.1","stats":{"total":3,"attended":1,"pending":0,"cancelled":2}},{"header":"LESSON DETAILS :    02IPDEC2505    G5/6    JAN.03.2026 11:00    P - SEC","students":[{"name":"Stephanie Tin Yan Clark","attendance":"attended"},{"name":"Emma Yung","attendance":"attended"},{"name":"Alfred Ching Hang Wong","attendance":"attended"},{"name":"Isabella Chung","attendance":"attended"},{"name":"Abigail Woo","attendance":"attended"},{"name":"Ella Lam","attendance":"cancelled-student"},{"name":"Louis Rabiller","attendance":"cancelled-student"},{"name":"Charlotte Rabiller","attendance":"cancelled-student"}],"week":-1,"parsedCode":"02IPDEC2505","parsedLevel":"G5/6","parsedDatetime":"JAN.03.2026 11:00","timestamp":1767409200000,"dayOfWeek":"Saturday","formattedTime":"11:00 AM","category":"Primary","isIntensive":false,"unit":"5.1","stats":{"total":8,"attended":5,"pending":0,"cancelled":3}},{"header":"LESSON DETAILS :    02IPDDC2503    G5/6    JAN.03.2026 13:30    P - SEC","students":[{"name":"Kaye Lai","attendance":"attended"},{"name":"Marcus Si Zhi Lee","attendance":"cancelled-student"},{"name":"Lucas Liu","attendance":"attended"},{"name":"Kyle Shah","attendance":"attended"},{"name":"Davey Ho Ting Chung","attendance":"attended"},{"name":"Zoe Chiu","attendance":"attended"}],"week":-1,"parsedCode":"02IPDDC2503","parsedLevel":"G5/6","parsedDatetime":"JAN.03.2026 13:30","timestamp":1767418200000,"dayOfWeek":"Saturday","formattedTime":"1:30 PM","category":"Primary","isIntensive":false,"unit":"5.1","stats":{"total":6,"attended":5,"pending":0,"cancelled":1}},{"header":"LESSON DETAILS :    01IPDED2506    G7/9    JAN.03.2026 15:00    P","students":[{"name":"Henry Cheng","attendance":"attended"},{"name":"Emmitt Li","attendance":"cancelled-student"},{"name":"Cyrus Tang","attendance":"attended"},{"name":"Lucas Lo","attendance":"attended"},{"name":"Elvis Koon","attendance":"attended"},{"name":"Thomas Hong","attendance":"attended"},{"name":"Lennis Cheng","attendance":"attended"},{"name":"Howie Lam","attendance":"attended"}],"week":-1,"parsedCode":"01IPDED2506","parsedLevel":"G7/9","parsedDatetime":"JAN.03.2026 15:00","timestamp":1767423600000,"dayOfWeek":"Saturday","formattedTime":"3:00 PM","category":"Secondary","isIntensive":false,"unit":"5.1","stats":{"total":8,"attended":7,"pending":0,"cancelled":1}},{"header":"LESSON DETAILS :    01IPDED2507    G7/9    JAN.03.2026 16:45    P","students":[{"name":"Aidan Yeo","attendance":"pending"},{"name":"Declan Yeo","attendance":"pending"},{"name":"Wing Yan Pang","attendance":"attended"},{"name":"Albert Zhang","attendance":"attended"},{"name":"Annabel Chang","attendance":"cancelled-student"},{"name":"Rhys Po","attendance":"cancelled-student"},{"name":"Nicolas Hui","attendance":"attended"},{"name":"Ada Li","attendance":"cancelled-student"}],"week":-1,"parsedCode":"01IPDED2507","parsedLevel":"G7/9","parsedDatetime":"JAN.03.2026 16:45","timestamp":1767429900000,"dayOfWeek":"Saturday","formattedTime":"4:45 PM","category":"Secondary","isIntensive":false,"unit":"5.1","stats":{"total":8,"attended":3,"pending":2,"cancelled":3}},{"header":"LESSON DETAILS :    02IPBXP2502    G3/4    DEC.23.2025 10:00    P - SEC","students":[{"name":"Mavis Lam","attendance":"attended"},{"name":"Ryan Song","attendance":"attended"},{"name":"Sharon Wong","attendance":"cancelled-student"}],"week":-2,"parsedCode":"02IPBXP2502","parsedLevel":"G3/4","parsedDatetime":"DEC.23.2025 10:00","timestamp":1766455200000,"dayOfWeek":"Tuesday","formattedTime":"10:00 AM","category":"Primary","isIntensive":true,"unit":"4.5","stats":{"total":3,"attended":2,"pending":0,"cancelled":1}},{"header":"LESSON DETAILS :    01IPDXS2502    G7/9    DEC.23.2025 11:30    P","students":[{"name":"Michelle Lam","attendance":"attended"},{"name":"Adam Cheung","attendance":"attended"},{"name":"Marcus Wong","attendance":"attended"},{"name":"Alyssa An Ting Leong","attendance":"attended"}],"week":-2,"parsedCode":"01IPDXS2502","parsedLevel":"G7/9","parsedDatetime":"DEC.23.2025 11:30","timestamp":1766460600000,"dayOfWeek":"Tuesday","formattedTime":"11:30 AM","category":"Secondary","isIntensive":true,"unit":"4.5","stats":{"total":4,"attended":4,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IDBCP2501    G3/4    DEC.23.2025 15:00    PENDING","students":[{"name":"Sharon Wong","attendance":"attended"}],"week":-2,"parsedCode":"02IDBCP2501","parsedLevel":"G3/4","parsedDatetime":"DEC.23.2025 15:00","timestamp":1766473200000,"dayOfWeek":"Tuesday","formattedTime":"3:00 PM","category":"Primary","isIntensive":false,"unit":"4.5","stats":{"total":1,"attended":1,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02OPDEC2501    G5/6    DEC.23.2025 16:30    ONLINE","students":[{"name":"Jensen Wan","attendance":"cancelled-student"},{"name":"William Zihua Sun","attendance":"cancelled-student"},{"name":"Lillian Fong","attendance":"no-show"},{"name":"Thomas Huang","attendance":"attended"},{"name":"Alison Youchen Xu","attendance":"attended"},{"name":"Chloe Youxin Xu","attendance":"attended"},{"name":"Harriet Shannon","attendance":"attended"}],"week":-2,"parsedCode":"02OPDEC2501","parsedLevel":"G5/6","parsedDatetime":"DEC.23.2025 16:30","timestamp":1766478600000,"dayOfWeek":"Tuesday","formattedTime":"4:30 PM","category":"Primary","isIntensive":false,"unit":"4.5","stats":{"total":7,"attended":4,"pending":0,"cancelled":2}},{"header":"LESSON DETAILS :    02IPBXP2502    G3/4    DEC.24.2025 10:00    P - SEC","students":[{"name":"Mavis Lam","attendance":"attended"},{"name":"Ryan Song","attendance":"attended"},{"name":"Sharon Wong","attendance":"attended"}],"week":-2,"parsedCode":"02IPBXP2502","parsedLevel":"G3/4","parsedDatetime":"DEC.24.2025 10:00","timestamp":1766541600000,"dayOfWeek":"Wednesday","formattedTime":"10:00 AM","category":"Primary","isIntensive":true,"unit":"4.5","stats":{"total":3,"attended":3,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    01IPDXS2502    G7/9    DEC.24.2025 11:30    P","students":[{"name":"Michelle Lam","attendance":"attended"},{"name":"Adam Cheung","attendance":"attended"},{"name":"Marcus Wong","attendance":"attended"},{"name":"Alyssa An Ting Leong","attendance":"attended"}],"week":-2,"parsedCode":"01IPDXS2502","parsedLevel":"G7/9","parsedDatetime":"DEC.24.2025 11:30","timestamp":1766547000000,"dayOfWeek":"Wednesday","formattedTime":"11:30 AM","category":"Secondary","isIntensive":true,"unit":"4.5","stats":{"total":4,"attended":4,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    01IPDED2504    G7/9    DEC.27.2025 9:30    P","students":[{"name":"Astrea Lam","attendance":"cancelled-student"},{"name":"Aiden Lau","attendance":"attended"},{"name":"Aiden Cheng","attendance":"attended"},{"name":"Kingston Yu Ho Tang","attendance":"cancelled-student"}],"week":-2,"parsedCode":"01IPDED2504","parsedLevel":"G7/9","parsedDatetime":"DEC.27.2025 9:30","timestamp":1766799000000,"dayOfWeek":"Saturday","formattedTime":"9:30 AM","category":"Secondary","isIntensive":false,"unit":"4.5","stats":{"total":4,"attended":2,"pending":0,"cancelled":2}},{"header":"LESSON DETAILS :    02IPDEC2505    G5/6    DEC.27.2025 11:00    P - SEC","students":[{"name":"Emma Yung","attendance":"cancelled-student"},{"name":"Alfred Ching Hang Wong","attendance":"cancelled-student"},{"name":"Isabella Chung","attendance":"cancelled-student"},{"name":"Abigail Woo","attendance":"attended"},{"name":"Ella Lam","attendance":"cancelled-student"},{"name":"Louis Rabiller","attendance":"cancelled-student"},{"name":"Charlotte Rabiller","attendance":"cancelled-student"}],"week":-2,"parsedCode":"02IPDEC2505","parsedLevel":"G5/6","parsedDatetime":"DEC.27.2025 11:00","timestamp":1766804400000,"dayOfWeek":"Saturday","formattedTime":"11:00 AM","category":"Primary","isIntensive":false,"unit":"4.5","stats":{"total":7,"attended":1,"pending":0,"cancelled":6}},{"header":"LESSON DETAILS :    02IPDDC2503    G5/6    DEC.27.2025 13:30    P - SEC","students":[{"name":"Kaye Lai","attendance":"attended"},{"name":"Marcus Si Zhi Lee","attendance":"cancelled-student"},{"name":"Kyle Shah","attendance":"attended"},{"name":"Davey Ho Ting Chung","attendance":"cancelled-student"},{"name":"Zoe Chiu","attendance":"cancelled-student"},{"name":"Cheryl Cheng","attendance":"attended"}],"week":-2,"parsedCode":"02IPDDC2503","parsedLevel":"G5/6","parsedDatetime":"DEC.27.2025 13:30","timestamp":1766813400000,"dayOfWeek":"Saturday","formattedTime":"1:30 PM","category":"Primary","isIntensive":false,"unit":"4.5","stats":{"total":6,"attended":3,"pending":0,"cancelled":3}},{"header":"LESSON DETAILS :    01IPDED2506    G7/9    DEC.27.2025 15:00    P","students":[{"name":"Henry Cheng","attendance":"attended"},{"name":"Cyrus Tang","attendance":"attended"},{"name":"Elvis Koon","attendance":"cancelled-student"},{"name":"Thomas Hong","attendance":"attended"},{"name":"Lennis Cheng","attendance":"cancelled-student"}],"week":-2,"parsedCode":"01IPDED2506","parsedLevel":"G7/9","parsedDatetime":"DEC.27.2025 15:00","timestamp":1766818800000,"dayOfWeek":"Saturday","formattedTime":"3:00 PM","category":"Secondary","isIntensive":false,"unit":"4.5","stats":{"total":5,"attended":3,"pending":0,"cancelled":2}},{"header":"LESSON DETAILS :    01IPDED2507    G7/9    DEC.27.2025 16:45    P","students":[{"name":"Aidan Yeo","attendance":"cancelled-student"},{"name":"Declan Yeo","attendance":"cancelled-student"},{"name":"Wing Yan Pang","attendance":"attended"},{"name":"Andrew Liu","attendance":"cancelled-student"},{"name":"Rhys Po","attendance":"cancelled-student"},{"name":"Nicolas Hui","attendance":"no-show"},{"name":"Ada Li","attendance":"cancelled-student"},{"name":"Elise Li","attendance":"attended"}],"week":-2,"parsedCode":"01IPDED2507","parsedLevel":"G7/9","parsedDatetime":"DEC.27.2025 16:45","timestamp":1766825100000,"dayOfWeek":"Saturday","formattedTime":"4:45 PM","category":"Secondary","isIntensive":false,"unit":"4.5","stats":{"total":8,"attended":2,"pending":0,"cancelled":5}},{"header":"LESSON DETAILS :    02IPCXP2501    G5/6    DEC.16.2025 11:30    P - SEC","students":[{"name":"Jamie Chao","attendance":"attended"},{"name":"Alyssa Wong","attendance":"attended"},{"name":"Jay Chung","attendance":"attended"},{"name":"Gabriella Schmierer","attendance":"attended"},{"name":"Ethan Kwan","attendance":"attended"}],"week":-3,"parsedCode":"02IPCXP2501","parsedLevel":"G5/6","parsedDatetime":"DEC.16.2025 11:30","timestamp":1765855800000,"dayOfWeek":"Tuesday","formattedTime":"11:30 AM","category":"Primary","isIntensive":true,"unit":"4.4","stats":{"total":5,"attended":5,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPCXP2501    G5/6    DEC.17.2025 11:30    P - SEC","students":[{"name":"Jamie Chao","attendance":"attended"},{"name":"Alyssa Wong","attendance":"attended"},{"name":"Jay Chung","attendance":"attended"},{"name":"Gabriella Schmierer","attendance":"attended"},{"name":"Ethan Kwan","attendance":"attended"}],"week":-3,"parsedCode":"02IPCXP2501","parsedLevel":"G5/6","parsedDatetime":"DEC.17.2025 11:30","timestamp":1765942200000,"dayOfWeek":"Wednesday","formattedTime":"11:30 AM","category":"Primary","isIntensive":true,"unit":"4.4","stats":{"total":5,"attended":5,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPCXP2501    G5/6    DEC.18.2025 11:30    P - SEC","students":[{"name":"Jamie Chao","attendance":"attended"},{"name":"Alyssa Wong","attendance":"attended"},{"name":"Jay Chung","attendance":"attended"},{"name":"Gabriella Schmierer","attendance":"attended"},{"name":"Ethan Kwan","attendance":"attended"}],"week":-3,"parsedCode":"02IPCXP2501","parsedLevel":"G5/6","parsedDatetime":"DEC.18.2025 11:30","timestamp":1766028600000,"dayOfWeek":"Thursday","formattedTime":"11:30 AM","category":"Primary","isIntensive":true,"unit":"4.4","stats":{"total":5,"attended":5,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPDDB2502    G3/4    DEC.18.2025 16:30    P - SEC","students":[{"name":"Sophie Wai Ching Tse","attendance":"attended"},{"name":"Selena Jang","attendance":"no-show"},{"name":"Natalie Chan","attendance":"cancelled-student"},{"name":"Grace Li","attendance":"attended"},{"name":"Abigail Maven Ming Yan Tse","attendance":"attended"},{"name":"Amanda Ye","attendance":"attended"}],"week":-3,"parsedCode":"02IPDDB2502","parsedLevel":"G3/4","parsedDatetime":"DEC.18.2025 16:30","timestamp":1766046600000,"dayOfWeek":"Thursday","formattedTime":"4:30 PM","category":"Primary","isIntensive":false,"unit":"4.4","stats":{"total":6,"attended":4,"pending":0,"cancelled":1}},{"header":"LESSON DETAILS :    02IPDEC2503    G5/6    DEC.18.2025 18:00    P - SEC","students":[{"name":"CY Lee (Athena)","attendance":"cancelled-student"}],"week":-3,"parsedCode":"02IPDEC2503","parsedLevel":"G5/6","parsedDatetime":"DEC.18.2025 18:00","timestamp":1766052000000,"dayOfWeek":"Thursday","formattedTime":"6:00 PM","category":"Primary","isIntensive":false,"unit":"4.4","stats":{"total":1,"attended":0,"pending":0,"cancelled":1}},{"header":"LESSON DETAILS :    02IPCXP2501    G5/6    DEC.19.2025 11:30    P - SEC","students":[{"name":"Jamie Chao","attendance":"attended"},{"name":"Alyssa Wong","attendance":"attended"},{"name":"Jay Chung","attendance":"attended"},{"name":"Gabriella Schmierer","attendance":"attended"},{"name":"Ethan Kwan","attendance":"attended"}],"week":-3,"parsedCode":"02IPCXP2501","parsedLevel":"G5/6","parsedDatetime":"DEC.19.2025 11:30","timestamp":1766115000000,"dayOfWeek":"Friday","formattedTime":"11:30 AM","category":"Primary","isIntensive":true,"unit":"4.4","stats":{"total":5,"attended":5,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPDEC2504    G5/6    DEC.19.2025 18:00    P - SEC","students":[{"name":"Megan Wong","attendance":"cancelled-student"},{"name":"Zachary Zhang","attendance":"cancelled-student"},{"name":"Jaime Hui","attendance":"cancelled-student"},{"name":"Rosabel Ng","attendance":"cancelled-student"},{"name":"Akira Lilia Murata Kail","attendance":"attended"},{"name":"Jayden Lok Hei Chen","attendance":"attended"}],"week":-3,"parsedCode":"02IPDEC2504","parsedLevel":"G5/6","parsedDatetime":"DEC.19.2025 18:00","timestamp":1766138400000,"dayOfWeek":"Friday","formattedTime":"6:00 PM","category":"Primary","isIntensive":false,"unit":"4.4","stats":{"total":6,"attended":2,"pending":0,"cancelled":4}},{"header":"LESSON DETAILS :    01IPDED2504    G7/9    DEC.20.2025 9:30    P","students":[{"name":"Astrea Lam","attendance":"cancelled-student"},{"name":"Aiden Lau","attendance":"cancelled-student"},{"name":"Aiden Cheng","attendance":"cancelled-student"},{"name":"Kingston Yu Ho Tang","attendance":"pending"},{"name":"Amelia Lau","attendance":"pending"}],"week":-3,"parsedCode":"01IPDED2504","parsedLevel":"G7/9","parsedDatetime":"DEC.20.2025 9:30","timestamp":1766194200000,"dayOfWeek":"Saturday","formattedTime":"9:30 AM","category":"Secondary","isIntensive":false,"unit":"4.4","stats":{"total":5,"attended":0,"pending":2,"cancelled":3}},{"header":"LESSON DETAILS :    02IPDEC2505    G5/6    DEC.20.2025 11:00    P - SEC","students":[{"name":"Emma Yung","attendance":"cancelled-student"},{"name":"Alfred Ching Hang Wong","attendance":"pending"},{"name":"Isabella Chung","attendance":"attended"},{"name":"Abigail Woo","attendance":"cancelled-student"},{"name":"Ella Lam","attendance":"attended"},{"name":"Louis Rabiller","attendance":"attended"},{"name":"Charlotte Rabiller","attendance":"attended"},{"name":"Gabriella Schmierer","attendance":"attended"}],"week":-3,"parsedCode":"02IPDEC2505","parsedLevel":"G5/6","parsedDatetime":"DEC.20.2025 11:00","timestamp":1766199600000,"dayOfWeek":"Saturday","formattedTime":"11:00 AM","category":"Primary","isIntensive":false,"unit":"4.4","stats":{"total":8,"attended":5,"pending":1,"cancelled":2}},{"header":"LESSON DETAILS :    02IPDDC2503    G5/6    DEC.20.2025 13:30    P - SEC","students":[{"name":"Kaye Lai","attendance":"attended"},{"name":"Marcus Si Zhi Lee","attendance":"attended"},{"name":"Kyle Shah","attendance":"cancelled-student"},{"name":"Davey Ho Ting Chung","attendance":"cancelled-student"},{"name":"Zoe Chiu","attendance":"attended"},{"name":"Cheryl Cheng","attendance":"attended"}],"week":-3,"parsedCode":"02IPDDC2503","parsedLevel":"G5/6","parsedDatetime":"DEC.20.2025 13:30","timestamp":1766208600000,"dayOfWeek":"Saturday","formattedTime":"1:30 PM","category":"Primary","isIntensive":false,"unit":"4.4","stats":{"total":6,"attended":4,"pending":0,"cancelled":2}},{"header":"LESSON DETAILS :    01IPDED2506    G7/9    DEC.20.2025 15:00    P","students":[{"name":"Henry Cheng","attendance":"attended"},{"name":"Cyrus Tang","attendance":"cancelled-student"},{"name":"Elvis Koon","attendance":"attended"},{"name":"Thomas Hong","attendance":"attended"},{"name":"Lennis Cheng","attendance":"cancelled-student"}],"week":-3,"parsedCode":"01IPDED2506","parsedLevel":"G7/9","parsedDatetime":"DEC.20.2025 15:00","timestamp":1766214000000,"dayOfWeek":"Saturday","formattedTime":"3:00 PM","category":"Secondary","isIntensive":false,"unit":"4.4","stats":{"total":5,"attended":3,"pending":0,"cancelled":2}},{"header":"LESSON DETAILS :    01IPDED2507    G7/9    DEC.20.2025 16:45    P","students":[{"name":"Aidan Yeo","attendance":"attended"},{"name":"Declan Yeo","attendance":"attended"},{"name":"Wing Yan Pang","attendance":"attended"},{"name":"Andrew Liu","attendance":"cancelled-student"},{"name":"Rhys Po","attendance":"attended"},{"name":"Nicolas Hui","attendance":"attended"},{"name":"Ada Li","attendance":"cancelled-student"},{"name":"Albert Zhang","attendance":"attended"}],"week":-3,"parsedCode":"01IPDED2507","parsedLevel":"G7/9","parsedDatetime":"DEC.20.2025 16:45","timestamp":1766220300000,"dayOfWeek":"Saturday","formattedTime":"4:45 PM","category":"Secondary","isIntensive":false,"unit":"4.4","stats":{"total":8,"attended":6,"pending":0,"cancelled":2}},{"header":"LESSON DETAILS :    02IDMCP2501    G5/6    DEC.10.2025 18:00    PENDING","students":[{"name":"Anderson Chung Man Chan","attendance":"attended"},{"name":"Juahn Kim","attendance":"attended"}],"week":-4,"parsedCode":"02IDMCP2501","parsedLevel":"G5/6","parsedDatetime":"DEC.10.2025 18:00","timestamp":1765360800000,"dayOfWeek":"Wednesday","formattedTime":"6:00 PM","category":"Primary","isIntensive":false,"unit":"4.3","stats":{"total":2,"attended":2,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPDDB2502    G3/4    DEC.11.2025 16:30    P - SEC","students":[{"name":"Sophie Wai Ching Tse","attendance":"attended"},{"name":"Selena Jang","attendance":"attended"},{"name":"Natalie Chan","attendance":"attended"},{"name":"Grace Li","attendance":"attended"},{"name":"Abigail Maven Ming Yan Tse","attendance":"attended"},{"name":"Amanda Ye","attendance":"attended"}],"week":-4,"parsedCode":"02IPDDB2502","parsedLevel":"G3/4","parsedDatetime":"DEC.11.2025 16:30","timestamp":1765441800000,"dayOfWeek":"Thursday","formattedTime":"4:30 PM","category":"Primary","isIntensive":false,"unit":"4.3","stats":{"total":6,"attended":6,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPDEC2503    G5/6    DEC.11.2025 18:00    P - SEC","students":[{"name":"CY Lee (Athena)","attendance":"attended"}],"week":-4,"parsedCode":"02IPDEC2503","parsedLevel":"G5/6","parsedDatetime":"DEC.11.2025 18:00","timestamp":1765447200000,"dayOfWeek":"Thursday","formattedTime":"6:00 PM","category":"Primary","isIntensive":false,"unit":"4.3","stats":{"total":1,"attended":1,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPDDC2502    G5/6    DEC.12.2025 16:30    P - SEC","students":[{"name":"Carina Chen","attendance":"attended"},{"name":"James Jin","attendance":"attended"},{"name":"Monica Chen","attendance":"attended"},{"name":"Charlotte Xia","attendance":"attended"},{"name":"Sonia Sze Ying Chen","attendance":"attended"},{"name":"Ashley Shun Yin Chi","attendance":"attended"}],"week":-4,"parsedCode":"02IPDDC2502","parsedLevel":"G5/6","parsedDatetime":"DEC.12.2025 16:30","timestamp":1765528200000,"dayOfWeek":"Friday","formattedTime":"4:30 PM","category":"Primary","isIntensive":false,"unit":"4.3","stats":{"total":6,"attended":6,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPDEC2504    G5/6    DEC.12.2025 18:00    P - SEC","students":[{"name":"Megan Wong","attendance":"attended"},{"name":"Zachary Zhang","attendance":"cancelled-student"},{"name":"Jaime Hui","attendance":"attended"},{"name":"Rosabel Ng","attendance":"attended"},{"name":"Akira Lilia Murata Kail","attendance":"attended"}],"week":-4,"parsedCode":"02IPDEC2504","parsedLevel":"G5/6","parsedDatetime":"DEC.12.2025 18:00","timestamp":1765533600000,"dayOfWeek":"Friday","formattedTime":"6:00 PM","category":"Primary","isIntensive":false,"unit":"4.3","stats":{"total":5,"attended":4,"pending":0,"cancelled":1}},{"header":"LESSON DETAILS :    01IPDED2504    G7/9    DEC.13.2025 9:30    P","students":[{"name":"Astrea Lam","attendance":"attended"},{"name":"Aiden Lau","attendance":"attended"},{"name":"Aiden Cheng","attendance":"attended"},{"name":"Kingston Yu Ho Tang","attendance":"attended"},{"name":"Annette Yuet Yann Chan","attendance":"attended"},{"name":"Alexia Lam","attendance":"attended"}],"week":-4,"parsedCode":"01IPDED2504","parsedLevel":"G7/9","parsedDatetime":"DEC.13.2025 9:30","timestamp":1765589400000,"dayOfWeek":"Saturday","formattedTime":"9:30 AM","category":"Secondary","isIntensive":false,"unit":"4.3","stats":{"total":6,"attended":6,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPDEC2505    G5/6    DEC.13.2025 11:00    P - SEC","students":[{"name":"Emma Yung","attendance":"attended"},{"name":"Alfred Ching Hang Wong","attendance":"attended"},{"name":"Isabella Chung","attendance":"cancelled-student"},{"name":"Abigail Woo","attendance":"attended"},{"name":"Ella Lam","attendance":"attended"},{"name":"Louis Rabiller","attendance":"cancelled-student"},{"name":"Charlotte Rabiller","attendance":"cancelled-student"},{"name":"Gabriella Schmierer","attendance":"attended"}],"week":-4,"parsedCode":"02IPDEC2505","parsedLevel":"G5/6","parsedDatetime":"DEC.13.2025 11:00","timestamp":1765594800000,"dayOfWeek":"Saturday","formattedTime":"11:00 AM","category":"Primary","isIntensive":false,"unit":"4.3","stats":{"total":8,"attended":5,"pending":0,"cancelled":3}},{"header":"LESSON DETAILS :    02IPDDC2503    G5/6    DEC.13.2025 13:30    P - SEC","students":[{"name":"Kaye Lai","attendance":"attended"},{"name":"Marcus Si Zhi Lee","attendance":"attended"},{"name":"Kyle Shah","attendance":"attended"},{"name":"Davey Ho Ting Chung","attendance":"attended"},{"name":"Zoe Chiu","attendance":"attended"},{"name":"Lucas Liu","attendance":"attended"}],"week":-4,"parsedCode":"02IPDDC2503","parsedLevel":"G5/6","parsedDatetime":"DEC.13.2025 13:30","timestamp":1765603800000,"dayOfWeek":"Saturday","formattedTime":"1:30 PM","category":"Primary","isIntensive":false,"unit":"4.3","stats":{"total":6,"attended":6,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    01IPDED2506    G7/9    DEC.13.2025 15:00    P","students":[{"name":"Henry Cheng","attendance":"attended"},{"name":"Cyrus Tang","attendance":"attended"},{"name":"Elvis Koon","attendance":"attended"},{"name":"Thomas Hong","attendance":"attended"},{"name":"Lennis Cheng","attendance":"attended"},{"name":"Emmitt Li","attendance":"attended"}],"week":-4,"parsedCode":"01IPDED2506","parsedLevel":"G7/9","parsedDatetime":"DEC.13.2025 15:00","timestamp":1765609200000,"dayOfWeek":"Saturday","formattedTime":"3:00 PM","category":"Secondary","isIntensive":false,"unit":"4.3","stats":{"total":6,"attended":6,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    01IPDED2507    G7/9    DEC.13.2025 16:45    P","students":[{"name":"Aidan Yeo","attendance":"attended"},{"name":"Declan Yeo","attendance":"attended"},{"name":"Wing Yan Pang","attendance":"attended"},{"name":"Andrew Liu","attendance":"cancelled-student"},{"name":"Annabel Chang","attendance":"attended"},{"name":"Rhys Po","attendance":"attended"},{"name":"Nicolas Hui","attendance":"attended"},{"name":"Ada Li","attendance":"attended"},{"name":"Albert Zhang","attendance":"attended"}],"week":-4,"parsedCode":"01IPDED2507","parsedLevel":"G7/9","parsedDatetime":"DEC.13.2025 16:45","timestamp":1765615500000,"dayOfWeek":"Saturday","formattedTime":"4:45 PM","category":"Secondary","isIntensive":false,"unit":"4.3","stats":{"total":9,"attended":8,"pending":0,"cancelled":1}},{"header":"LESSON DETAILS :    02OPDEC2501    G5/6    DEC.02.2025 16:30    ONLINE","students":[{"name":"Jensen Wan","attendance":"attended"},{"name":"William Zihua Sun","attendance":"attended"},{"name":"Lillian Fong","attendance":"attended"}],"week":-5,"parsedCode":"02OPDEC2501","parsedLevel":"G5/6","parsedDatetime":"DEC.02.2025 16:30","timestamp":1764664200000,"dayOfWeek":"Tuesday","formattedTime":"4:30 PM","category":"Primary","isIntensive":false,"unit":"4.2","stats":{"total":3,"attended":3,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IDBCP2501    G3/4    DEC.03.2025 18:00    PENDING","students":[{"name":"Sophie Wai Ching Tse","attendance":"attended"},{"name":"Aaron Chung","attendance":"attended"},{"name":"Grace Li","attendance":"attended"},{"name":"Jaden Jiaqi Wu","attendance":"attended"},{"name":"Abigail Maven Ming Yan Tse","attendance":"attended"},{"name":"Angela Tan","attendance":"attended"}],"week":-5,"parsedCode":"02IDBCP2501","parsedLevel":"G3/4","parsedDatetime":"DEC.03.2025 18:00","timestamp":1764756000000,"dayOfWeek":"Wednesday","formattedTime":"6:00 PM","category":"Primary","isIntensive":false,"unit":"4.2","stats":{"total":6,"attended":6,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPDDB2502    G3/4    DEC.04.2025 16:30    P - SEC","students":[{"name":"Sophie Wai Ching Tse","attendance":"attended"},{"name":"Selena Jang","attendance":"attended"},{"name":"Natalie Chan","attendance":"attended"},{"name":"Grace Li","attendance":"attended"},{"name":"Abigail Maven Ming Yan Tse","attendance":"attended"},{"name":"Amanda Ye","attendance":"attended"}],"week":-5,"parsedCode":"02IPDDB2502","parsedLevel":"G3/4","parsedDatetime":"DEC.04.2025 16:30","timestamp":1764837000000,"dayOfWeek":"Thursday","formattedTime":"4:30 PM","category":"Primary","isIntensive":false,"unit":"4.2","stats":{"total":6,"attended":6,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPDEC2503    G5/6    DEC.04.2025 18:00    P - SEC","students":[{"name":"CY Lee (Athena)","attendance":"attended"}],"week":-5,"parsedCode":"02IPDEC2503","parsedLevel":"G5/6","parsedDatetime":"DEC.04.2025 18:00","timestamp":1764842400000,"dayOfWeek":"Thursday","formattedTime":"6:00 PM","category":"Primary","isIntensive":false,"unit":"4.2","stats":{"total":1,"attended":1,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPDDC2502    G5/6    DEC.05.2025 16:30    P - SEC","students":[{"name":"Carina Chen","attendance":"attended"},{"name":"James Jin","attendance":"attended"},{"name":"Monica Chen","attendance":"attended"},{"name":"Charlotte Xia","attendance":"attended"},{"name":"Sonia Sze Ying Chen","attendance":"attended"}],"week":-5,"parsedCode":"02IPDDC2502","parsedLevel":"G5/6","parsedDatetime":"DEC.05.2025 16:30","timestamp":1764923400000,"dayOfWeek":"Friday","formattedTime":"4:30 PM","category":"Primary","isIntensive":false,"unit":"4.2","stats":{"total":5,"attended":5,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPDEC2504    G5/6    DEC.05.2025 18:00    P - SEC","students":[{"name":"Megan Wong","attendance":"attended"},{"name":"Zachary Zhang","attendance":"attended"},{"name":"Jaime Hui","attendance":"cancelled-student"},{"name":"Rosabel Ng","attendance":"attended"},{"name":"Akira Lilia Murata Kail","attendance":"attended"}],"week":-5,"parsedCode":"02IPDEC2504","parsedLevel":"G5/6","parsedDatetime":"DEC.05.2025 18:00","timestamp":1764928800000,"dayOfWeek":"Friday","formattedTime":"6:00 PM","category":"Primary","isIntensive":false,"unit":"4.2","stats":{"total":5,"attended":4,"pending":0,"cancelled":1}},{"header":"LESSON DETAILS :    01IPDED2504    G7/9    DEC.06.2025 9:30    P","students":[{"name":"Alexia Lam","attendance":"attended"},{"name":"Astrea Lam","attendance":"attended"},{"name":"Aiden Lau","attendance":"attended"},{"name":"Aiden Cheng","attendance":"attended"},{"name":"Kingston Yu Ho Tang","attendance":"attended"},{"name":"Annette Yuet Yann Chan","attendance":"attended"}],"week":-5,"parsedCode":"01IPDED2504","parsedLevel":"G7/9","parsedDatetime":"DEC.06.2025 9:30","timestamp":1764984600000,"dayOfWeek":"Saturday","formattedTime":"9:30 AM","category":"Secondary","isIntensive":false,"unit":"4.2","stats":{"total":6,"attended":6,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPDEC2505    G5/6    DEC.06.2025 11:00    P - SEC","students":[{"name":"Emma Yung","attendance":"attended"},{"name":"Alfred Ching Hang Wong","attendance":"cancelled-student"},{"name":"Isabella Chung","attendance":"cancelled-student"},{"name":"Abigail Woo","attendance":"attended"},{"name":"Ella Lam","attendance":"attended"},{"name":"Louis Rabiller","attendance":"cancelled-student"},{"name":"Charlotte Rabiller","attendance":"cancelled-student"}],"week":-5,"parsedCode":"02IPDEC2505","parsedLevel":"G5/6","parsedDatetime":"DEC.06.2025 11:00","timestamp":1764990000000,"dayOfWeek":"Saturday","formattedTime":"11:00 AM","category":"Primary","isIntensive":false,"unit":"4.2","stats":{"total":7,"attended":3,"pending":0,"cancelled":4}},{"header":"LESSON DETAILS :    02IPDDC2503    G5/6    DEC.06.2025 13:30    P - SEC","students":[{"name":"Kaye Lai","attendance":"attended"},{"name":"Marcus Si Zhi Lee","attendance":"cancelled-student"},{"name":"Kyle Shah","attendance":"attended"},{"name":"Davey Ho Ting Chung","attendance":"attended"},{"name":"Zoe Chiu","attendance":"cancelled-student"},{"name":"Lucas Liu","attendance":"attended"}],"week":-5,"parsedCode":"02IPDDC2503","parsedLevel":"G5/6","parsedDatetime":"DEC.06.2025 13:30","timestamp":1764999000000,"dayOfWeek":"Saturday","formattedTime":"1:30 PM","category":"Primary","isIntensive":false,"unit":"4.2","stats":{"total":6,"attended":4,"pending":0,"cancelled":2}},{"header":"LESSON DETAILS :    01IPDED2506    G7/9    DEC.06.2025 15:00    P","students":[{"name":"Henry Cheng","attendance":"attended"},{"name":"Cyrus Tang","attendance":"attended"},{"name":"Elvis Koon","attendance":"attended"},{"name":"Thomas Hong","attendance":"attended"},{"name":"Lennis Cheng","attendance":"attended"},{"name":"Margaret Wai Wan Mui","attendance":"attended"},{"name":"Albert Zhang","attendance":"attended"}],"week":-5,"parsedCode":"01IPDED2506","parsedLevel":"G7/9","parsedDatetime":"DEC.06.2025 15:00","timestamp":1765004400000,"dayOfWeek":"Saturday","formattedTime":"3:00 PM","category":"Secondary","isIntensive":false,"unit":"4.2","stats":{"total":7,"attended":7,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    01IPDED2507    G7/9    DEC.06.2025 16:45    P","students":[{"name":"Aidan Yeo","attendance":"attended"},{"name":"Declan Yeo","attendance":"attended"},{"name":"Wing Yan Pang","attendance":"attended"},{"name":"Andrew Liu","attendance":"cancelled-student"},{"name":"Annabel Chang","attendance":"attended"},{"name":"Rhys Po","attendance":"attended"},{"name":"Nicolas Hui","attendance":"attended"},{"name":"Ada Li","attendance":"attended"},{"name":"Marcel Tsim","attendance":"attended"}],"week":-5,"parsedCode":"01IPDED2507","parsedLevel":"G7/9","parsedDatetime":"DEC.06.2025 16:45","timestamp":1765010700000,"dayOfWeek":"Saturday","formattedTime":"4:45 PM","category":"Secondary","isIntensive":false,"unit":"4.2","stats":{"total":9,"attended":8,"pending":0,"cancelled":1}},{"header":"LESSON DETAILS :    02IDMCP2501    G5/6    NOV.26.2025 18:00    PENDING","students":[{"name":"Kevin Chan","attendance":"attended"},{"name":"Luke Cai","attendance":"attended"},{"name":"Anderson Chung Man Chan","attendance":"cancelled-student"},{"name":"Akira Lilia Murata Kail","attendance":"attended"},{"name":"Amber Kwon","attendance":"attended"},{"name":"Cheryl Cheng","attendance":"attended"}],"week":-6,"parsedCode":"02IDMCP2501","parsedLevel":"G5/6","parsedDatetime":"NOV.26.2025 18:00","timestamp":1764151200000,"dayOfWeek":"Wednesday","formattedTime":"6:00 PM","category":"Primary","isIntensive":false,"unit":"4.1","stats":{"total":6,"attended":5,"pending":0,"cancelled":1}},{"header":"LESSON DETAILS :    02IPDDB2502    G3/4    NOV.27.2025 16:30    P - SEC","students":[{"name":"Sophie Wai Ching Tse","attendance":"attended"},{"name":"Selena Jang","attendance":"attended"},{"name":"Amanda Ye","attendance":"cancelled-student"},{"name":"Olivia Kwan","attendance":"attended"},{"name":"Grace Li","attendance":"attended"},{"name":"Abigail Maven Ming Yan Tse","attendance":"attended"}],"week":-6,"parsedCode":"02IPDDB2502","parsedLevel":"G3/4","parsedDatetime":"NOV.27.2025 16:30","timestamp":1764232200000,"dayOfWeek":"Thursday","formattedTime":"4:30 PM","category":"Primary","isIntensive":false,"unit":"4.1","stats":{"total":6,"attended":5,"pending":0,"cancelled":1}},{"header":"LESSON DETAILS :    02IPDEC2503    G5/6    NOV.27.2025 18:00    P - SEC","students":[{"name":"CY Lee (Athena)","attendance":"attended"}],"week":-6,"parsedCode":"02IPDEC2503","parsedLevel":"G5/6","parsedDatetime":"NOV.27.2025 18:00","timestamp":1764237600000,"dayOfWeek":"Thursday","formattedTime":"6:00 PM","category":"Primary","isIntensive":false,"unit":"4.1","stats":{"total":1,"attended":1,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPDDC2502    G5/6    NOV.28.2025 16:30    P - SEC","students":[{"name":"Carina Chen","attendance":"attended"},{"name":"James Jin","attendance":"attended"},{"name":"Monica Chen","attendance":"attended"},{"name":"Charlotte Xia","attendance":"attended"}],"week":-6,"parsedCode":"02IPDDC2502","parsedLevel":"G5/6","parsedDatetime":"NOV.28.2025 16:30","timestamp":1764318600000,"dayOfWeek":"Friday","formattedTime":"4:30 PM","category":"Primary","isIntensive":false,"unit":"4.1","stats":{"total":4,"attended":4,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    02IPDEC2504    G5/6    NOV.28.2025 18:00    P - SEC","students":[{"name":"Luke Cai","attendance":"attended"},{"name":"Zachary Zhang","attendance":"attended"},{"name":"Jaime Hui","attendance":"attended"},{"name":"Rosabel Ng","attendance":"attended"},{"name":"Akira Lilia Murata Kail","attendance":"attended"},{"name":"Abigail Woo","attendance":"attended"}],"week":-6,"parsedCode":"02IPDEC2504","parsedLevel":"G5/6","parsedDatetime":"NOV.28.2025 18:00","timestamp":1764324000000,"dayOfWeek":"Friday","formattedTime":"6:00 PM","category":"Primary","isIntensive":false,"unit":"4.1","stats":{"total":6,"attended":6,"pending":0,"cancelled":0}},{"header":"LESSON DETAILS :    01IPDED2504    G7/9    NOV.29.2025 9:30    P","students":[{"name":"Annette Yuet Yann Chan","attendance":"attended"},{"name":"Victoria Ng","attendance":"cancelled-capstone"},{"name":"Inez Tang","attendance":"attended"},{"name":"Astrea Lam","attendance":"attended"},{"name":"Aiden Lau","attendance":"attended"},{"name":"Aiden Cheng","attendance":"attended"},{"name":"Kingston Yu Ho Tang","attendance":"attended"},{"name":"Alexia Lam","attendance":"attended"}],"week":-6,"parsedCode":"01IPDED2504","parsedLevel":"G7/9","parsedDatetime":"NOV.29.2025 9:30","timestamp":1764379800000,"dayOfWeek":"Saturday","formattedTime":"9:30 AM","category":"Secondary","isIntensive":false,"unit":"4.1","stats":{"total":8,"attended":7,"pending":0,"cancelled":1}},{"header":"LESSON DETAILS :    02IPDEC2505    G5/6    NOV.29.2025 11:00    P - SEC","students":[{"name":"Emma Yung","attendance":"attended"},{"name":"Alfred Ching Hang Wong","attendance":"cancelled-student"},{"name":"Isabella Chung","attendance":"attended"},{"name":"Abigail Woo","attendance":"cancelled-student"},{"name":"Ella Lam","attendance":"attended"},{"name":"Louis Rabiller","attendance":"attended"},{"name":"Charlotte Rabiller","attendance":"attended"}],"week":-6,"parsedCode":"02IPDEC2505","parsedLevel":"G5/6","parsedDatetime":"NOV.29.2025 11:00","timestamp":1764385200000,"dayOfWeek":"Saturday","formattedTime":"11:00 AM","category":"Primary","isIntensive":false,"unit":"4.1","stats":{"total":7,"attended":5,"pending":0,"cancelled":2}},{"header":"LESSON DETAILS :    02IPDDC2503    G5/6    NOV.29.2025 13:30    P - SEC","students":[{"name":"Kaye Lai","attendance":"attended"},{"name":"Marcus Si Zhi Lee","attendance":"cancelled-student"},{"name":"Lucas Liu","attendance":"attended"},{"name":"Kyle Shah","attendance":"cancelled-student"},{"name":"Davey Ho Ting Chung","attendance":"attended"},{"name":"Zoe Chiu","attendance":"cancelled-student"}],"week":-6,"parsedCode":"02IPDDC2503","parsedLevel":"G5/6","parsedDatetime":"NOV.29.2025 13:30","timestamp":1764394200000,"dayOfWeek":"Saturday","formattedTime":"1:30 PM","category":"Primary","isIntensive":false,"unit":"4.1","stats":{"total":6,"attended":3,"pending":0,"cancelled":3}}];
+    
+    // State
+    let filters = { 
+        attended: true, pending: true, cancelled: true,
+        primary: true, secondary: true,
+        intensive: true
+    };
+    let expandAllState = false;
+
+    function toggleAll() {
+        expandAllState = !expandAllState;
+        
+        // Use unit-section class which is now Course Card
+        document.querySelectorAll('.unit-section').forEach(el => {
+            if (expandAllState) el.classList.remove('collapsed');
+            else el.classList.add('collapsed');
+        });
+        
+        document.getElementById('expandBtn').innerText = expandAllState ? 'Collapse All' : 'Expand All';
+    }
+
+    function toggleFilter(type) {
+        filters[type] = !filters[type];
+        render(); // Trigger re-render
+    }
+    
+    function formatDate(dateStr) { return dateStr; }
+
+    function getStatusClass(status) {
+        if (status === 'attended') return 'status-attended';
+        if (status === 'pending') return 'status-pending';
+        if (status.includes('cancelled')) return 'status-cancelled';
+        return 'status-na';
+    }
+
+    function render() {
+        const grid = document.getElementById('grid');
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        
+        grid.innerHTML = '';
+        
+        // 1. Filter
+        const filtered = lessons.filter(l => {
+            // Category Filter
+            if (l.category === 'Primary' && !filters.primary) return false;
+            if (l.category === 'Secondary' && !filters.secondary) return false;
+            
+            // Intensive Filter
+            if (l.isIntensive && !filters.intensive) return false;
+
+            // Search Filter
+            const matchesSearch = l.parsedCode.toLowerCase().includes(search) || 
+                                  l.students.some(s => s.name.toLowerCase().includes(search));
+            
+            return matchesSearch;
+        });
+
+        // 2. Group by CODE
+        let structure = {};
+        
+        filtered.forEach(l => {
+            const code = l.parsedCode || 'Unknown';
+            if (!structure[code]) structure[code] = [];
+            structure[code].push(l);
+        });
+
+        // Sort Codes (by most recent timestamp)
+        const codes = Object.keys(structure).sort((a,b) => {
+            const lastA = structure[a].reduce((max, l) => Math.max(max, l.timestamp), 0);
+            const lastB = structure[b].reduce((max, l) => Math.max(max, l.timestamp), 0);
+            return lastB - lastA;
+        });
+
+        if (codes.length === 0) {
+            grid.innerHTML = '<div style="padding:20px; text-align:center; color:#666">No lessons match your filter.</div>';
+            return;
+        }
+        
+        // Generate HTML
+        codes.forEach(codeKey => {
+            const lessons = structure[codeKey];
+            
+            // Sort lessons Descending (Newest first)
+            lessons.sort((a, b) => b.timestamp - a.timestamp);
+
+            // Metadata from newest lesson
+            const first = lessons[0];
+            const day = first.dayOfWeek || '';
+            const time = first.formattedTime || '';
+            const grade = first.parsedLevel || '';
+            const isIntensiveCode = first.isIntensive;
+            const badge = isIntensiveCode ? '<span style="background:#f3e8ff; color:#6b21a8; padding:2px 6px; border-radius:4px; font-size:0.75em; margin-left:8px; border:1px solid #d8b4fe">Intensive</span>' : '';
+            
+            // Aggregate stats
+            const totalStudents = lessons.reduce((acc, l) => acc + l.stats.total, 0);
+            const totalAttended = lessons.reduce((acc, l) => acc + l.stats.attended, 0);
+
+            // Course Card
+            const codeDiv = document.createElement('div');
+            codeDiv.className = 'unit-section ' + (expandAllState ? '' : 'collapsed'); 
+            
+            const codeHeader = document.createElement('div');
+            codeHeader.className = 'unit-header'; 
+            
+            codeHeader.innerHTML = `
+                <div style="display:flex; flex-direction:column; gap:4px">
+                    <div style="font-size:1.1em; font-weight:700; color:#111">
+                        ${day} ${time} <span style="font-weight:400; color:#666">•</span> ${grade} ${badge}
+                    </div>
+                    <div style="font-size:0.85em; color:#666">
+                        Code: <span style="font-family:monospace; color:#333">${codeKey}</span> • ${lessons.length} classes
+                    </div>
+                </div>
+                <div style="text-align:right">
+                    <span style="font-size:0.9em; font-weight:600; color:var(--accent)">${totalAttended}/${totalStudents} Present</span>
+                </div>
+            `;
+            
+            codeHeader.onclick = () => codeDiv.classList.toggle('collapsed');
+            
+            const codeContent = document.createElement('div');
+            codeContent.className = 'unit-content'; 
+            codeContent.style.padding = '0';
+
+            // List classes
+            lessons.forEach(l => {
+                const classRow = document.createElement('div');
+                classRow.className = 'class-row';
+                classRow.style.padding = '12px 16px';
+                classRow.style.borderBottom = '1px solid #eee';
+                
+                // Filter students logic again
+                const visibleStudents = l.students.filter(s => {
+                    let st = s.attendance;
+                    if (st === 'attended' && !filters.attended) return false;
+                    if (st === 'pending' && !filters.pending) return false;
+                    if (st.includes('cancelled') && !filters.cancelled) return false;
+                    return true;
+                });
+
+                // Student table
+                const studentHtml = visibleStudents.map(s => `
+                    <div class="student-pill ${getStatusClass(s.attendance)}">
+                        ${s.name}
+                    </div>
+                `).join('');
+
+                classRow.innerHTML = `
+                    <div class="class-meta" style="min-width:160px">
+                        <span style="font-weight:700; color:var(--accent); margin-bottom:2px">Unit ${l.unit}</span>
+                        <span style="font-weight:500">${l.parsedDatetime}</span>
+                    </div>
+                    <div class="class-students">
+                        ${studentHtml || '<span style="color:#999; font-size:0.8em">No visible students</span>'}
+                    </div>
+                `;
+                codeContent.appendChild(classRow);
+            });
+            
+            codeDiv.appendChild(codeHeader);
+            codeDiv.appendChild(codeContent);
+            grid.appendChild(codeDiv);
+        });
+    }
+
+    render();
+</script>
+</body>
+</html>
